@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\irema\\Desktop\\PROJECTS\\Drealima Avatar - Website\\avatar-api\\Drealima.Avatar.Api.csproj",
+      "projectUniqueName": "C:\\Users\\irema\\Desktop\\PROJECTS\\DREALIMA Website\\avatar-api\\Drealima.Avatar.Api.csproj",
       "projectName": "Drealima.Avatar.Api",
-      "projectPath": "C:\\Users\\irema\\Desktop\\PROJECTS\\Drealima Avatar - Website\\avatar-api\\Drealima.Avatar.Api.csproj",
+      "projectPath": "C:\\Users\\irema\\Desktop\\PROJECTS\\DREALIMA Website\\avatar-api\\Drealima.Avatar.Api.csproj",
       "packagesPath": "C:\\Users\\irema\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\irema\\Desktop\\PROJECTS\\Drealima Avatar - Website\\avatar-api\\obj\\",
+      "outputPath": "C:\\Users\\irema\\Desktop\\PROJECTS\\DREALIMA Website\\avatar-api\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\irema\\AppData\\Roaming\\NuGet\\NuGet.Config"

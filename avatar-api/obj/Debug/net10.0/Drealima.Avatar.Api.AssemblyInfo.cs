@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Drealima.Avatar.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ddbe99565243e140f8818e6729342c809e7835ed")]
 [assembly: System.Reflection.AssemblyProductAttribute("Drealima.Avatar.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Drealima.Avatar.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
