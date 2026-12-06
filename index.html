@@ -23,13 +23,7 @@ function applyConsent(c){
 }
 let consent=null;try{consent=JSON.parse(localStorage.getItem('drealimaConsentV1'));}catch(e){} if(consent)applyConsent(consent);
 </script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'AW-18131739913');
-gtag('config', 'G-R5V3RV2D9P');
-</script>
+
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -754,6 +748,10 @@ header .logo .premium-mark img { width: 44px; height: 44px; max-width: none; max
 #portfolio .project-preview img {display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s ease;}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){#portfolio .project-preview:hover img{transform:scale(1.025);}}
 </style>
+<link rel="alternate" hreflang="tr" href="https://www.drealimaofficial.com/">
+<link rel="alternate" hreflang="en" href="https://www.drealimaofficial.com/en.html">
+<link rel="alternate" hreflang="de" href="https://www.drealimaofficial.com/de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.drealimaofficial.com/en.html">
 </head>
 
 <body>
@@ -893,5 +891,6 @@ document.getElementById("contactForm").addEventListener("submit", function(e){
 </script>
 
 <script defer src="avatar.js"></script>
+<script>document.querySelectorAll('.lang-switch a').forEach(a=>a.addEventListener('click',()=>{document.cookie='drealima_lang='+a.lang+'; Path=/; Max-Age=31536000; SameSite=Lax; Secure';}));</script>
 </body>
 </html>

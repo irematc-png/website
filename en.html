@@ -3,25 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DREALIMA - Digital Growth Systems</title>
-<link rel="icon" href="minilogo.png" type="image/png">
+<title>Drealima – Digital Visibility, Custom Software and Business Solutions</title>
+<meta name="description" content="Explore digital visibility, web design, CRM, automation and custom software with Drealima in Muğla. Ask your question free of charge.">
+<link rel="canonical" href="https://www.drealimaofficial.com/en.html">
+<meta property="og:title" content="Drealima | What is possible for your business?">
+<meta property="og:description" content="Technology solutions tailored to your needs, from local businesses to large enterprises.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.drealimaofficial.com/en.html">
+<link rel="icon" href="./assets/logo/logo_d.png?v=2" type="image/png">
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18131739913"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'AW-18131739913');
-gtag('config', 'G-R5V3RV2D9P');
+window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+let tagLoaded=false;
+function applyConsent(c){
+ gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:c.ads?'granted':'denied',ad_user_data:c.ads?'granted':'denied',ad_personalization:c.ads?'granted':'denied'});
+ if((c.analytics||c.ads)&&!tagLoaded){tagLoaded=true;const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=G-R5V3RV2D9P';document.head.append(t);gtag('js',new Date());}
+ if(c.analytics&&!window.gaConfigured){window.gaConfigured=true;gtag('config','G-R5V3RV2D9P');}
+ if(c.ads&&!window.adsConfigured){window.adsConfigured=true;gtag('config','AW-18131739913');}
+}
+let consent=null;try{consent=JSON.parse(localStorage.getItem('drealimaConsentV1'));}catch(e){} if(consent)applyConsent(consent);
 </script>
+
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-* { box-sizing: border-box; }
+.client-portal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
 
-html { scroll-behavior: smooth; }
+.client-portal-button:hover {
+    color: #081a3f;
+    background: #ffffff;
+}
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -35,14 +68,16 @@ body {
   background-attachment: fixed;
 }
 
+/* NAVBAR */
 header {
   position: sticky;
   top: 0;
   z-index: 1000;
   height: 88px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 150px minmax(230px, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
+  column-gap: 28px;
   padding: 16px 60px;
   background: rgba(8, 15, 28, 0.76);
   backdrop-filter: blur(18px);
@@ -52,46 +87,45 @@ header {
 .logo {
   display: flex;
   align-items: center;
+  justify-self: start;
   text-decoration: none;
 }
 
 .logo img {
   width: auto;
-  height: auto;
-  max-height: 62px;
-  max-width: 190px;
+  height: 54px;
+  max-width: 112px;
   object-fit: contain;
-  object-position: left center;
   display: block;
   filter: drop-shadow(0 8px 22px rgba(0,0,0,0.35));
 }
 
 .nav-brand {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  justify-self: center;
   text-align: center;
+  white-space: nowrap;
 }
 
 .brand-name {
+  color: #ffffff;
   font-size: 20px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 2.8px;
 }
 
 .brand-tag {
-  font-size: 12px;
-  color: rgba(255,255,255,0.62);
-  letter-spacing: 1.2px;
+  margin-top: 2px;
+  color: rgba(255,255,255,0.58);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
 }
 
 nav {
   display: flex;
-  gap: 12px 22px;
+  gap: 22px;
   align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  max-width: 520px;
+  justify-self: end;
 }
 
 nav a {
@@ -100,6 +134,7 @@ nav a {
   font-size: 13px;
   letter-spacing: 0.7px;
   padding: 8px 9px;
+  white-space: nowrap;
   border-radius: 8px;
   transition: 0.25s;
 }
@@ -118,14 +153,24 @@ nav a:hover {
 .lang-switch {
   display: flex;
   align-items: center;
-  gap: 7px;
-  flex-basis: 100%;
-  justify-content: flex-end;
+  gap: 8px;
+  margin-left: 2px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255,255,255,0.14);
+}
+
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 3px;
 }
 
 .lang-switch img {
   width: 24px;
   height: 15px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.16);
 }
 
 .instagram-icon {
@@ -140,11 +185,14 @@ nav a:hover {
   font-size: 18px;
 }
 
-.instagram-icon:hover { transform: scale(1.1); }
+.instagram-icon:hover {
+  transform: scale(1.1);
+}
 
+/* HERO */
 .hero {
   max-width: 1120px;
-  margin: 70px auto 80px;
+  margin: 40px auto 80px;
   padding: 80px 28px;
   text-align: center;
 }
@@ -243,6 +291,7 @@ nav a:hover {
   border: 1px solid rgba(255,255,255,0.08);
 }
 
+/* SECTIONS */
 .section {
   padding: 90px 60px;
   text-align: center;
@@ -337,6 +386,7 @@ nav a:hover {
   border: 1px solid rgba(255,255,255,0.08);
 }
 
+/* MODAL */
 .modal {
   display: none;
   position: fixed;
@@ -363,6 +413,7 @@ nav a:hover {
   max-height: 72vh;
 }
 
+/* FORM */
 .contact-form {
   max-width: 620px;
   margin: 0 auto;
@@ -387,11 +438,11 @@ nav a:hover {
   color: rgba(255,255,255,0.48);
 }
 
+/* WHATSAPP */
 .whatsapp-btn {
   position: fixed;
   bottom: 25px;
-  left: 25px;
-  right: auto;
+  right: 25px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -412,8 +463,11 @@ nav a:hover {
   height: 22px;
 }
 
-.whatsapp-btn:hover { transform: translateY(-2px) scale(1.03); }
+.whatsapp-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
 
+/* FOOTER */
 footer {
   text-align: center;
   padding: 44px;
@@ -421,22 +475,58 @@ footer {
   font-size: 13px;
 }
 
-@media (min-width: 769px) and (max-width: 1300px) {
-  header { padding-inline: 24px; }
-  .nav-brand { display: none; }
+/* RESPONSIVE */
+@media (max-width: 1680px) and (min-width: 1501px) {
+  header {
+    column-gap: 20px;
+    padding-inline: 42px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    padding-inline: 7px;
+  }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1500px) and (min-width: 1051px) {
+  header {
+    grid-template-columns: auto 1fr;
+    padding-inline: 32px;
+  }
+
+  .nav-brand {
+    display: none;
+  }
+
+  nav {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1050px) {
   header {
     height: 74px;
+    display: flex;
+    justify-content: space-between;
     padding: 12px 18px;
   }
 
-  .logo img { width: auto; height: auto; max-height: 50px; max-width: 165px; }
+  .logo img {
+    width: auto;
+    height: 48px;
+    max-width: 96px;
+  }
 
-  .nav-brand { display: none; }
+  .nav-brand {
+    display: none;
+  }
 
-  .hamburger { display: block; }
+  .hamburger {
+    display: block;
+  }
 
   nav {
     position: absolute;
@@ -453,12 +543,20 @@ footer {
     border-radius: 16px;
   }
 
-  nav.active { display: flex; }
+  nav.active {
+    display: flex;
+  }
 
   .lang-switch {
-    justify-content: flex-start;
     width: 100%;
+    margin: 4px 0 0;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255,255,255,0.12);
   }
+}
+
+@media (max-width: 768px) {
 
   .hero {
     margin: 35px auto 50px;
@@ -470,7 +568,9 @@ footer {
     border-radius: 22px;
   }
 
-  .hero p { font-size: 16px; }
+  .hero p {
+    font-size: 16px;
+  }
 
   .section {
     padding: 58px 18px;
@@ -480,31 +580,20 @@ footer {
     padding: 42px 20px;
   }
 
-  .card { width: 100%; }
+  .card {
+    width: 100%;
+  }
 
-  .whatsapp-btn span { display: none; }
+  .whatsapp-btn span {
+    display: none;
+  }
 
-  .whatsapp-btn { padding: 14px; left: 12px; right: auto; }
+  .whatsapp-btn {
+    padding: 14px;
+  }
 }
-
-/* Desktop navigation: equal spacing, right aligned, independent second row */
-.client-portal-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px 12px;
-  border: 1px solid rgba(255,255,255,0.45);
-  border-radius: 999px;
-  color: #fff;
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  transition: .2s ease;
-}
-.client-portal-button:hover { color: #081a3f; background: #fff; }
-@media (min-width: 769px) {
+/* Only header language row and footer Instagram placement */
+@media (min-width: 1051px) {
   header nav {
     display: grid;
     grid-template-columns: repeat(4, max-content);
@@ -513,35 +602,35 @@ footer {
     align-content: start;
     column-gap: 24px;
     row-gap: 0;
-    max-width: none;
     position: relative;
     padding-bottom: 35px;
   }
+  /* Top navigation columns depend only on the four top labels. */
   header nav > a:nth-child(-n+4) { padding-left: 0; padding-right: 0; }
   header nav > a:nth-child(1) { grid-column: 1; grid-row: 1; }
   header nav > a:nth-child(2) { grid-column: 2; grid-row: 1; }
   header nav > a:nth-child(3) { grid-column: 3; grid-row: 1; }
   header nav > a:nth-child(4) { grid-column: 4; grid-row: 1; }
-  header nav > .client-portal-button {
+  header nav .client-portal-button {
+    font-size: 11px;
+    padding: 7px 12px;
     position: absolute;
     right: 0;
     bottom: 0;
   }
-  header nav > .lang-switch {
+  header nav .lang-switch {
+    gap: 5px;
     position: absolute;
     right: 125px;
     bottom: 2px;
     margin: 0;
     padding: 0;
-    gap: 5px;
-    flex-basis: auto;
-    width: auto;
+    border-left: 0;
   }
-  header nav > .lang-switch a { padding: 4px 2px; }
-  header nav > .lang-switch img { width: 20px; height: 13px; }
+  header nav .lang-switch a { padding: 4px 2px; }
+  header nav .lang-switch img { width: 20px; height: 13px; }
 }
-
-/* Match the Turkish page: rectangular light flag frames and aligned second row. */
+/* Language flags: light rounded-rectangle borders preserve the full flag. */
 header nav .lang-switch { gap: 13px; }
 header nav .lang-switch a {
   width: 30px;
@@ -560,10 +649,40 @@ header nav .lang-switch img {
   object-fit: fill;
   border-radius: 1px;
 }
-@media (min-width: 769px) {
-  header nav > .lang-switch { bottom: 7px; }
-  header nav > .client-portal-button { bottom: 5px; }
+@media (min-width: 1051px) {
+  /* Lift both second-row elements to leave more breathing room below. */
+  header nav .lang-switch { bottom: 7px; }
+  /* Center the 27px login button vertically with the 23px flag frames. */
+  header nav .client-portal-button { bottom: 5px; }
 }
+footer .instagram-icon {
+  display: inline-flex;
+  margin: 16px auto 0;
+  text-decoration: none;
+}
+/* Drealima logo and contact button layout improvements */
+header { grid-template-columns: minmax(180px, 220px) minmax(190px, 1fr) auto; }
+.logo { min-width: 0; }
+.logo img {
+  width: auto;
+  height: auto;
+  max-height: 62px;
+  max-width: 190px;
+  object-fit: contain;
+  object-position: left center;
+}
+.whatsapp-btn { left: 25px; right: auto; }
+@media (max-width: 1500px) and (min-width: 1051px) {
+  header { grid-template-columns: minmax(160px, 200px) 1fr; }
+}
+@media (max-width: 1050px) {
+  .logo img { width: auto; height: auto; max-height: 50px; max-width: 165px; }
+}
+@media (max-width: 520px) {
+  .whatsapp-btn { left: 12px; right: auto; bottom: 12px; }
+  .logo img { max-height: 45px; max-width: 150px; }
+}
+
 /* Language codes beside flags */
 header nav .lang-switch a {
   width: auto;
@@ -578,6 +697,7 @@ header nav .lang-switch .lang-code {
   line-height: 1;
   color: rgba(255,255,255,.85);
 }
+@media(max-width:600px){#cookiePanel{bottom:12px;padding:16px;max-height:75vh;overflow:auto}.cookie-actions button{flex:1 1 120px}}
 </style>
 <link rel="stylesheet" href="avatar.css">
 
@@ -598,18 +718,47 @@ img[src="logo.png"] {
 }
 </style>
 
-
-
-<style id="drealima-header-alignment">
-
+<style>
+body{background:#0b1422;color:#f4f2ed} header{background:#0b1422f5} .hero{max-width:none;margin:0;padding:clamp(35px,7vw,100px) 24px;background:linear-gradient(90deg,#0b1422f5,#0b1422a0),url('bgimage.jpeg') center/cover}.hero-content{max-width:1160px;text-align:left;background:none;border:0;box-shadow:none;backdrop-filter:none;padding:35px 0}.hero h1{max-width:850px;font-size:clamp(44px,7vw,88px);letter-spacing:-.055em}.hero p{margin:0 0 28px;max-width:720px}.hero-actions,.trust{justify-content:flex-start}.section{padding:54px 24px;scroll-margin-top:90px}.section-wrapper{max-width:1160px;padding:36px;background:#111e2e;border:1px solid #ffffff12;backdrop-filter:none}.section-wrapper:hover{transform:none}.section h2{display:block;background:none;border:0;padding:0;margin:0 0 28px;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.035em}.need-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left}.need{padding:30px;border:1px solid #ffffff18;border-radius:16px;background:#0b1422}.need i{color:#e4c58d;font-size:25px}.need h3{font-size:23px;margin:18px 0 10px}.need p,.local p,.intro{line-height:1.7;color:#c7d0da}.need small{display:block;color:#a8b9c8;line-height:1.6}.need a{display:inline-block;margin-top:20px;color:#e4c58d;text-decoration:none}.local{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;text-align:left}.sector-list>div{border-bottom:1px solid #ffffff20;padding:15px 0}.sector-list p{margin:8px 0}.intro{max-width:700px;margin:0 auto 20px}.examples{color:#e4c58d;line-height:1.7;margin:0 auto 28px;max-width:700px}.form-note{font-size:12px;color:#c7d0da;line-height:1.6}.contact-form input,.contact-form textarea{font-size:16px}.contact-form :focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #87f1de;outline-offset:3px}footer a,.text-button{color:#e4c58d}.text-button{background:none;border:0;text-decoration:underline;cursor:pointer}#cookiePanel{position:fixed;bottom:20px;left:50%;right:auto;transform:translateX(-50%);box-sizing:border-box;width:min(520px,calc(100% - 24px));padding:12px 16px;background:#142235;border:1px solid #64748b;border-radius:16px;z-index:10000;box-shadow:0 12px 50px #0008}#cookiePanel h3{margin:0;color:#83D5CF;font-size:15px}#cookiePanel p{font-size:12px;line-height:1.5;margin:5px 0 10px}.cookie-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.cookie-actions button{background:#25364a;color:white;border:1px solid #a9b7c6;border-radius:7px;padding:7px 10px;min-height:36px;cursor:pointer;font:inherit;font-size:12px}#cookieOptions label{display:block;margin:10px 0}[hidden]{display:none!important}@media(max-width:768px){.need-grid,.local{grid-template-columns:1fr}.section-wrapper{padding:24px}.hero-content{padding:20px 0}.hero{padding:36px 20px}.section{padding:28px 14px}}
+</style><style>
+header .nav-brand{display:none} header{grid-template-columns:minmax(280px,1fr) auto;gap:20px}.logo{gap:10px;color:#e0c79a}.premium-mark{display:flex;align-items:center}.premium-word{color:#83D5CF;font-family:Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:3px;font-weight:400;white-space:nowrap;line-height:1.1}.premium-word small{display:block;font-family:Inter,Arial,sans-serif;font-size:8px;letter-spacing:.7px;color:#c0c6d0;margin-top:5px}.lang-switch svg{display:block;flex:none;border-radius:2px}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0;text-align:left}.project{overflow:hidden;background:#101d2c;border:1px solid #ffffff19;border-radius:16px;min-width:0}.project-preview{display:block;width:100%;padding:0;border:0;background:#e9edf0;cursor:zoom-in;height:210px}.project-preview img{width:100%;height:100%;object-fit:contain;display:block}.project-copy{padding:22px}.project-copy small{color:#dfc38a;font-size:11px;letter-spacing:.6px}.project-copy h3{font-size:19px;margin:10px 0}.project-copy p{color:#c1cbd8;line-height:1.6;font-size:14px}.project-more{background:none;border:0;color:#dfc38a;padding:0;cursor:pointer;text-align:left;font:inherit;font-size:13px}.development-title{margin:48px 0 0}.concept>i{font-size:30px;color:#dfc38a;padding:26px 22px 0}.concept .project-copy{padding-top:12px} @media(max-width:850px){.project-grid{grid-template-columns:1fr}.project-preview{height:240px}} @media(max-width:520px){.premium-word{font-size:19px;letter-spacing:2px}.premium-word small{font-size:7px;letter-spacing:.2px}.premium-mark svg{width:32px;height:32px}.logo{gap:6px}}
 </style>
+<style id="ask-refinement">#contact h2{color:#e2c99a;margin-bottom:14px}.ask-lead{font-size:19px;color:#f4f2ed;margin:0 0 14px}.ask-invite{color:#e2c99a;font-style:italic;margin:0 0 32px}#contact .examples{max-width:620px;text-align:left;margin:0 auto 30px;color:#e2e8f0}.examples-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a8b9c8;margin:0 0 8px}.examples ul{list-style:none;padding:0;margin:0}.examples li{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff20;font-size:15px}.examples li span{color:#e2c99a;flex-shrink:0}.ask-reassurance{font-size:13px;color:#c7d0da;margin:0;line-height:1.6}</style>
+<style id="footer-v5">
+.site-footer{background:#09111d;border-top:1px solid #dfc38a30;margin-top:42px;padding:0 24px 88px;text-align:left;color:#b9c5d3;font-size:14px;line-height:1.7}.footer-inner{max-width:1160px;margin:auto}.footer-invite{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:42px 0;border-bottom:1px solid #ffffff18}.footer-invite h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;color:#f4f2ed;margin:0}.footer-invite p{margin:8px 0 0}.footer-invite .btn{white-space:normal;color:#e4c58d;border-color:#dfc38a55;font-size:14px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;padding:42px 0}.footer-word{font-size:27px;letter-spacing:.22em;font-weight:600;color:#83D5CF!important;text-decoration:none}.footer-slogan{color:#dfc38a;font-size:12px;margin:4px 0 20px}.footer-grid h3{font-size:15px;color:#f4f2ed;margin:0 0 16px}.footer-grid ul{list-style:none;margin:0;padding:0}.footer-grid li{margin:8px 0}.footer-grid a:not(.footer-word){color:#b9c5d3;text-decoration:none}.footer-grid a:hover,.footer-bottom button:hover{color:#dfc38a}.footer-grid i{color:#dfc38a;margin-right:8px}.footer-social{display:flex;gap:12px;margin-top:18px}.footer-social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dfc38a44;border-radius:50%;font-size:19px}.footer-social i{margin:0}.footer-bottom{border-top:1px solid #ffffff18;padding-top:20px;display:flex;justify-content:space-between;gap:14px;font-size:12px}.footer-bottom button{padding:0;font:inherit;color:#b9c5d3;text-decoration:none}@media(max-width:768px){.footer-invite{align-items:flex-start;flex-direction:column;padding:30px 0}.footer-grid{grid-template-columns:1fr 1fr;gap:28px;padding:30px 0}.footer-brand{grid-column:1/-1}.footer-bottom{flex-wrap:wrap}.site-footer{padding-inline:20px}}@media(max-width:380px){.footer-grid{grid-template-columns:1fr}}
+</style>
+<style id="v6-hero">.hero{background:radial-gradient(ellipse at 85% 45%,#12323a 0%,#0b1422 62%);padding:clamp(38px,5vw,80px) 28px}.hero-content{max-width:1440px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}.hero h1{font-size:clamp(42px,5.4vw,82px)}.hero-visual{min-width:0}.sector-mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.sector-tile{margin:0;grid-column:span 2;position:relative;overflow:hidden;border:1px solid #d6b87988;border-radius:15px;aspect-ratio:1.45;background:#142435;isolation:isolate}.sector-tile:nth-child(1){grid-column:span 4;aspect-ratio:2.9}.sector-tile:nth-child(2){aspect-ratio:1.45}.sector-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}.sector-tile:hover img{transform:scale(1.06)}.sector-tile:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,#07111deb);z-index:0}.sector-tile figcaption{position:absolute;bottom:10px;left:10px;right:8px;z-index:1;font-size:clamp(10px,1vw,14px);font-weight:600;color:white}.hero .sector-motto{font-size:14px;color:#e4c58d;text-align:center;margin:18px 0 0;max-width:none}.hero-copy{min-width:0}@media(max-width:1050px){.hero-content{grid-template-columns:1fr;max-width:760px}.sector-tile figcaption{font-size:13px}}@media(max-width:520px){.hero{padding:30px 16px}.sector-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sector-tile,.sector-tile:nth-child(1),.sector-tile:nth-child(2){grid-column:span 1;aspect-ratio:1.5}.sector-tile figcaption{font-size:11px;bottom:7px;left:7px}}@media(prefers-reduced-motion:reduce){.sector-tile img{transition:none}}</style>
+<style id="v6-1-hero-spacing">
+.hero { padding-top: 34px; }
+.hero-content { padding-top: 0; }
+@media (max-width: 1050px) { .hero { padding-top: 28px; } }
+@media (max-width: 520px) { .hero { padding-top: 22px; } }
+</style>
+<style>
+header .logo .premium-mark img { width: 44px; height: 44px; max-width: none; max-height: none; object-fit: contain; display: block; }
+@media (max-width: 520px) { header .logo .premium-mark img { width: 36px; height: 36px; } }
+</style>
+<style id="v6-8-copy-spacing">
+@media (min-width: 1051px) { .hero-copy { position: relative; top: -16px; } }
+
+@media(max-width:600px){#cookiePanel{bottom:10px;padding:10px 12px}.cookie-actions button{flex:1 1 auto;min-height:44px}}
+</style>
+<style>
+#portfolio .project-preview {display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(131,213,207,.25);padding:0;}
+#portfolio .project-preview img {display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s ease;}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){#portfolio .project-preview:hover img{transform:scale(1.025);}}
+</style>
+<link rel="alternate" hreflang="tr" href="https://www.drealimaofficial.com/">
+<link rel="alternate" hreflang="en" href="https://www.drealimaofficial.com/en.html">
+<link rel="alternate" hreflang="de" href="https://www.drealimaofficial.com/de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.drealimaofficial.com/en.html">
 </head>
 
 <body>
 
 <header>
   <a href="#home" class="logo">
-    <img src="logo.png" alt="Drealima Logo">
+    <span class="premium-mark" aria-hidden="true"><img src="./assets/logo/logo_d.png" alt="" width="44" height="44"></span><span class="premium-word">DREALIMA<small>Beyond Imagination Until Reality</small></span>
   </a>
 
   <div class="nav-brand">
@@ -623,182 +772,60 @@ img[src="logo.png"] {
     <a href="#home">Home</a>
     <a href="#services">Services</a>
     <a href="#portfolio">Portfolio</a>
-    <a href="#contact">Contact</a>
-    <a href="https://drealimaofficial.com/portal/dashboard.html" class="client-portal-button">Client Login</a>
+    <a href="#contact">Ask Drealima</a>
+    <a href="https://drealimaofficial.com/portal/dashboard.html" class="client-portal-button">Client portal</a>
 
     <div class="lang-switch" aria-label="Language selection">
-      <a href="index.html" lang="tr" title="Türkçe" aria-label="Türkçe">
-        <img src="tr.png" alt=""> <span class="lang-code">TR</span>
-      </a>
+      <a href="index.html" lang="tr" title="Türkçe" aria-label="Türkçe"><svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#e30a17"/><circle cx="24" cy="20" r="11" fill="white"/><circle cx="28" cy="18" r="9" fill="#e30a17"/><path fill="white" d="M36 15l2 5 5 0-4 3 2 5-5-3-4 3 1-5-4-3 5 0z"/></svg> <span class="lang-code">TR</span></a>
       <a href="de.html" lang="de" title="Deutsch" aria-label="Deutsch">
-        <img src="de.png" alt=""> <span class="lang-code">DE</span>
+        <svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><path fill="#151515" d="M0 0h60v14H0z"/><path fill="#dd0000" d="M0 14h60v13H0z"/><path fill="#ffce00" d="M0 27h60v13H0z"/></svg> <span class="lang-code">DE</span>
       </a>
     </div>
-
-
   </nav>
+  
 </header>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">DIGITAL PRODUCTS • SMART SOLUTIONS</div>
-
-    <h1>We Turn Ideas Into <span>Digital Products</span></h1>
-
-    <p>
-      We build websites, mobile apps, and automation systems that help your business become more visible,
-      faster, and more efficient.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#contact" class="btn">Get a Quote</a>
-      <a href="https://wa.me/905413618726?text=Hello,%20I’d%20like%20to%20learn%20more%20about%20Drealima’s%20technology%20and%20engineering%20solutions%20and%20explore%20potential%20collaboration%20opportunities."
-         class="btn secondary" target="_blank">Write on WhatsApp</a>
-    </div>
-
-    <div class="trust">
-      <span>✔ Websites</span>
-      <span>✔ Mobile Apps</span>
-      <span>✔ Automation</span>
-      <span>✔ Digital Products</span>
-      <span>✔ Fast Delivery</span>
-      <span>✔ Scalable Systems</span>
-    </div>
-
-    <p style="margin-top:22px; font-weight:600; color:#f5d76e;">
-      Beyond Imagination Until Reality
-    </p>
-  </div>
-</section>
-
-<section class="section" id="services">
-  <div class="section-wrapper">
-    <h2>Services</h2>
-
-    <div class="cards">
-      <div class="card" onclick="toggleCard(this)">
-        <h3>Web Design</h3>
-        <p>Modern, fast, and mobile-friendly business websites.</p>
-        <div class="card-detail">
-          <p>We build SEO-friendly, trustworthy, and conversion-focused websites tailored for your business.</p>
-        </div>
-      </div>
-
-      <div class="card" onclick="toggleCard(this)">
-        <h3>Mobile Apps</h3>
-        <p>Digital product solutions for iOS and Android.</p>
-        <div class="card-detail">
-          <p>We turn your business into a mobile experience that reaches your customers directly.</p>
-        </div>
-      </div>
-
-      <div class="card" onclick="toggleCard(this)">
-        <h3>Automation</h3>
-        <p>CRM and business process systems.</p>
-        <div class="card-detail">
-          <p>We build systems that automate processes, save time, and support your growth.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-wrapper">
-    <h2>Why DREALIMA?</h2>
-
-    <div class="cards">
-      <div class="card" onclick="toggleCard(this)">
-        <h3>Business Focused</h3>
-        <p>Not just software, but systems that create real business value.</p>
-        <div class="card-detail">
-          <p>Our products are designed with visibility, customer acquisition, and operational efficiency in mind.</p>
-        </div>
-      </div>
-
-      <div class="card" onclick="toggleCard(this)">
-        <h3>Fast Delivery</h3>
-        <p>From idea to live product — fast and structured.</p>
-        <div class="card-detail">
-          <p>Instead of long processes, we work with clear planning, clean scope, and fast execution.</p>
-        </div>
-      </div>
-
-      <div class="card" onclick="toggleCard(this)">
-        <h3>Scalable Systems</h3>
-        <p>Structures that grow with your business.</p>
-        <div class="card-detail">
-          <p>We design systems that can reliably handle increasing users, operations, and requirements.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="portfolio">
-  <div class="section-wrapper">
-    <h2>Portfolio</h2>
-
-    <div class="cards">
-      <div class="card" onclick="toggleCard(this)">
-        <h3>Live Gold & Currency Tracker</h3>
-        <p>Real-time dashboard for gold prices and exchange rates, built for jewelry businesses.</p>
-        <div class="card-detail">
-          <img src="kuyum.png" onclick="openModal(this); event.stopPropagation();" class="portfolio-img" alt="Gold Dashboard">
-          <img src="kuyum2.png" onclick="openModal(this); event.stopPropagation();" class="portfolio-img" alt="Currency Dashboard">
-        </div>
-      </div>
-
-      <div class="card" onclick="toggleCard(this)">
-        <h3>Barcode Inventory Tracking System</h3>
-        <p>Monitor barcoded products and inventory levels easily and quickly.</p>
-        <div class="card-detail">
-          <img src="Barkod.jpeg" onclick="openModal(this); event.stopPropagation();" class="portfolio-img small-modal" alt="Barcode System">
-        </div>
-      </div>
-
-      <div class="card" onclick="toggleCard(this)">
-        <h3>BodyCare Mobile App</h3>
-        <p>A daily workout plan and a simple tracking system.</p>
-        <div class="card-detail">
-          <img src="bodyCare1.png" onclick="openModal(this); event.stopPropagation();" class="portfolio-img small-modal" alt="BodyCare App 1">
-          <img src="bodyCare2.png" onclick="openModal(this); event.stopPropagation();" class="portfolio-img small-modal" alt="BodyCare App 2">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
+<main><section class="hero" id="home"><div class="hero-content"><div class="hero-copy"><div class="eyebrow">FROM MUĞLA TO THE WORLD · TECHNOLOGY AND BUSINESS DEVELOPMENT</div><h1>What is <span>possible for your business?</span></h1><p>Reach more customers, simplify everyday work or solve a longstanding problem. Together, we can explore the technology that fits your business.</p><div class="hero-actions"><a class="btn" href="#contact">Ask a question, get an answer</a><a class="btn secondary" href="#services">What can we do?</a></div><div class="trust"><span>15+ years of technology experience</span><span>Muğla</span><span>Businesses of all sizes</span></div></div><div class="hero-visual" aria-label="Industries we serve"><div class="sector-mosaic"><figure class="sector-tile"><img src="assets/sectors/turizm.webp" alt="" width="436" height="168"><figcaption>Tourism and hospitality</figcaption></figure><figure class="sector-tile"><img src="assets/sectors/sanayi.webp" alt="" width="274" height="168"><figcaption>Industry and manufacturing</figcaption></figure><figure class="sector-tile"><img src="assets/sectors/perakende.webp" alt="" width="253" height="129"><figcaption>Retail and commerce</figcaption></figure><figure class="sector-tile"><img src="assets/sectors/tarim.webp" alt="" width="249" height="129"><figcaption>Agriculture and aquaculture</figcaption></figure><figure class="sector-tile"><img src="assets/sectors/saglik.webp" alt="" width="208" height="129"><figcaption>Healthcare and pharmacy</figcaption></figure><figure class="sector-tile"><img src="assets/sectors/insaat.webp" alt="" width="239" height="113"><figcaption>Construction and real estate</figcaption></figure><figure class="sector-tile"><img src="assets/sectors/lojistik.webp" alt="" width="208" height="113"><figcaption>Logistics and transport</figcaption></figure><figure class="sector-tile"><img src="assets/sectors/kurumsal.webp" alt="" width="244" height="113"><figcaption>Enterprise businesses</figcaption></figure></div><p class="sector-motto">Different industries. Different needs. Solutions tailored to each business.</p></div></div></section>
+<section class="section" id="services"><div class="section-wrapper"><div class="eyebrow">LET’S START WITH YOUR NEEDS</div><h2>Let’s work together to grow your business.</h2><div class="need-grid"><article class="need"><i class="fa-solid fa-globe" aria-hidden="true"></i><h3>Become visible online</h3><p>Can your customers find you easily?</p><small>Business website design, SEO and digital visibility.</small><a href="#contact">Let’s explore your options <span aria-hidden="true">↗</span></a></article><article class="need"><i class="fa-solid fa-list-check" aria-hidden="true"></i><h3>Simplify your daily work</h3><p>Do orders, inventory and customer records take too much time?</p><small>CRM, business management and process automation.</small><a href="#contact">Let’s explore your options <span aria-hidden="true">↗</span></a></article><article class="need"><i class="fa-solid fa-industry" aria-hidden="true"></i><h3>Manage your operations more effectively</h3><p>Want to keep track of employees, facilities and field teams?</p><small>Attendance tracking, QR patrols, field service and system integration.</small><a href="#contact">Let’s explore your options <span aria-hidden="true">↗</span></a></article><article class="need"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><h3>Bring your ideas to life</h3><p>Do off-the-shelf solutions fall short of your needs?</p><small>Custom software, mobile apps and digital product development.</small><a href="#contact">Let’s explore your options <span aria-hidden="true">↗</span></a></article></div></div></section><section class="section"><div class="section-wrapper local"><div><div class="eyebrow">LOCAL VALUES, SHARED FUTURE</div><h2>We want to help every business grow.</h2><p>Based in Muğla, we want local and small businesses to benefit from digital opportunities. From family businesses to large factories, we listen to your needs and develop solutions that fit.</p><a class="btn secondary" href="#contact">Let’s get to know each other</a></div><div class="sector-list"><div><strong>Local businesses and entrepreneurs</strong><p>Visibility, order and inventory management.</p></div><div><strong>Hotels and tourism businesses</strong><p>Digital displays, guest experience and operations.</p></div><div><strong>Industrial and enterprise businesses</strong><p>CRM, ERP integration, field and workforce management.</p></div></div></div></section><section class="section" id="portfolio"><div class="section-wrapper"><div class="eyebrow">FROM IDEA TO IMPLEMENTATION</div><h2>Turning technology into reality</h2><p class="intro">Examples of software and digital solutions developed for different industries.</p><div class="project-grid"><article class="project"><button class="project-preview" type="button" onclick="openModal(this.querySelector('img'))" aria-label="Jewellery and Live Price Management – enlarge image"><img src="assets/portfolio/gold-price-management.webp" alt="Jewellery and Live Price Management – illustrative product preview" loading="lazy" decoding="async" width="1439" height="810"></button><div class="project-copy"><small>Financial display systems</small><h3>Jewellery and Live Price Management</h3><p>Real-time monitoring, management and display of gold and precious metal prices.</p><small>Illustrative product preview</small></div></article><article class="project"><button class="project-preview" type="button" onclick="openModal(this.querySelector('img'))" aria-label="Barcode Product Tracking System – enlarge image"><img src="assets/portfolio/barcode-tracking.webp" alt="Barcode Product Tracking System – illustrative product preview" loading="lazy" decoding="async" width="1438" height="810"></button><div class="project-copy"><small>Retail technology</small><h3>Barcode Product Tracking System</h3><p>Barcode-based product lookup, inventory information and multi-currency pricing.</p><small>Illustrative product preview</small></div></article><article class="project"><button class="project-preview" type="button" onclick="openModal(this.querySelector('img'))" aria-label="Fitness Journey – enlarge image"><img src="assets/portfolio/fitness-journey.webp" alt="Fitness Journey – illustrative product preview" loading="lazy" decoding="async" width="1439" height="810"></button><div class="project-copy"><small>Mobile apps</small><h3>Fitness Journey</h3><p>Personal workout plans, daily exercise tracking and progress monitoring.</p><small>Illustrative product preview</small></div></article></div><h3 class="development-title">Our product and solution development areas</h3><div class="project-grid"><article class="project concept"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div class="project-copy"><small>Solution development area</small><h3>Attendance and QR patrols</h3><p>Check-ins, check-outs, checkpoints and operational reports.</p></div></article><article class="project concept"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><div class="project-copy"><small>Solution development area</small><h3>Field service management</h3><p>Service tasks, working hours and system integration.</p></div></article><article class="project concept"><i class="fa-solid fa-display" aria-hidden="true"></i><div class="project-copy"><small>Solution development area</small><h3>Digital display systems</h3><p>Display and content management for businesses.</p></div></article></div><a class="btn secondary" href="#contact">Let’s discuss your needs</a></div></section>
 <div id="modal" class="modal" onclick="closeModal()">
   <img id="modalImg" alt="Portfolio Preview">
 </div>
 
 <section class="section" id="contact">
   <div class="section-wrapper">
-    <h2>Start Your Project</h2>
+    <div class="eyebrow">LET’S THINK TOGETHER</div><h2>Ask Drealima</h2><p class="ask-lead">Every solution starts with the right question.</p><p class="intro">Share your business questions, processes you want to improve or ideas that are still taking shape.</p><p class="ask-invite">We’d be happy to explore them with you.</p><div class="examples"><p class="examples-label">Where can you start?</p><ul><li><span aria-hidden="true">◇</span>Why doesn’t my business appear on Google?</li><li><span aria-hidden="true">◇</span>How can I track my orders more easily?</li><li><span aria-hidden="true">◇</span>How can I simplify my daily workflows?</li><li><span aria-hidden="true">◇</span>Which technologies are right for my business?</li></ul></div>
 
     <form class="contact-form" id="contactForm">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <input type="text" name="project_type" placeholder="Project Type" required>
-      <textarea rows="5" name="message" placeholder="Tell us about your project..." required></textarea>
-      <button type="submit" class="btn">Send Request</button>
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="project_type" placeholder="Subject (optional)">
+      <textarea rows="5" name="message" placeholder="Tell us what’s on your mind..." required></textarea>
+      <button type="submit" class="btn">Send my question</button><p class="ask-reassurance">You can contact us without any obligation.</p><p class="form-note">We receive your name, email address and message via EmailJS to respond to you. Please do not share passwords or sensitive personal information.</p><p id="formStatus" role="status"></p>
     </form>
   </div>
 </section>
 
-<a href="https://wa.me/905413618726?text=Hello,%20I’d%20like%20to%20learn%20more%20about%20Drealima’s%20technology%20and%20engineering%20solutions%20and%20explore%20potential%20collaboration%20opportunities."
+</main><a href="https://wa.me/905413618726?text=Hello%2C%20I%20would%20like%20to%20learn%20about%20Drealima%E2%80%99s%20technology%20solutions."
    class="whatsapp-btn" target="_blank">
   <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-  <span>Message</span>
+  <span>Send a message</span>
 </a>
 
-<footer>
-  <a href="https://www.instagram.com/drealimatechnology/" target="_blank" rel="noopener noreferrer" class="instagram-icon" aria-label="Drealima Instagram" style="margin:0 auto 16px; text-decoration:none;">
-    <i class="fa-brands fa-instagram"></i>
-  </a>
-  © 2026 DREALIMA. All rights reserved.
-</footer>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-invite"><div><h2>Let’s shape the future together.</h2><p>Every idea is the beginning of a new possibility.</p></div><a class="btn secondary" href="#contact">Contact us ↗</a></div>
+<div class="footer-grid"><div class="footer-brand"><a href="#home" class="footer-word">DREALIMA</a><p class="footer-slogan">Beyond Imagination Until Reality</p><p>Technology, software and digital transformation.<br>From Muğla to the world.</p></div>
+<div><h3>Explore</h3><ul><li><a href="#home">Home</a></li><li><a href="#services">Our services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Ask Drealima</a></li><li><a href="https://drealimaofficial.com/portal/dashboard.html">Client portal</a></li></ul></div>
+<div><h3>Contact</h3><p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Muğla, Türkiye</p><p><a href="tel:+905413618726"><i class="fa-solid fa-phone" aria-hidden="true"></i> +90 541 361 87 26</a></p><div class="footer-social"><a href="https://www.instagram.com/drealimatechnology/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://wa.me/905413618726" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></div></div></div>
+<div class="footer-bottom"><span>© 2026 DREALIMA. All rights reserved.</span><button type="button" class="text-button" id="cookieOpen">Cookie preferences</button></div>
+</div></footer>
+<aside id="cookiePanel" hidden aria-label="Cookie preferences"><h3>Cookie preferences</h3><p>We use analytics and advertising cookies only with your consent. You can change your preferences at any time.</p><div id="cookieOptions" hidden><label><input type="checkbox" id="analyticsChoice"> Analytics</label><label><input type="checkbox" id="adsChoice"> Advertising</label></div><div class="cookie-actions"><button id="acceptCookies">Accept all</button><button id="rejectCookies">Reject all</button><button id="customCookies">Preferences</button><button id="saveCookies" hidden>Save</button></div></aside>
+<script>
+const panel=document.getElementById('cookiePanel');const options=document.getElementById('cookieOptions');const save=document.getElementById('saveCookies');
+function showCookies(){panel.hidden=false;document.getElementById('analyticsChoice').checked=!!consent?.analytics;document.getElementById('adsChoice').checked=!!consent?.ads;}
+function storeConsent(c){const reload=tagLoaded;consent=c;try{localStorage.setItem('drealimaConsentV1',JSON.stringify(c));}catch(e){}applyConsent(c);panel.hidden=true;if(reload)location.reload();}
+document.getElementById('cookieOpen').onclick=showCookies;document.getElementById('acceptCookies').onclick=()=>storeConsent({analytics:true,ads:true});document.getElementById('rejectCookies').onclick=()=>storeConsent({analytics:false,ads:false});document.getElementById('customCookies').onclick=()=>{options.hidden=false;save.hidden=false;};save.onclick=()=>storeConsent({analytics:document.getElementById('analyticsChoice').checked,ads:document.getElementById('adsChoice').checked});if(!consent)showCookies();
+</script>
 
 <script>
 function toggleCard(card) {
@@ -848,20 +875,20 @@ document.getElementById("contactForm").addEventListener("submit", function(e){
     "template_bo38nmv",
     form
   ).then(function(){
-    alert("Message sent successfully!");
+    document.getElementById("formStatus").textContent="Your question has been sent. Thank you.";
     form.reset();
-    button.innerText = "Send Request";
+    button.innerText = "Send my question";
     button.disabled = false;
   }, function(error){
-    alert("Failed to send message.");
+    document.getElementById("formStatus").textContent="Your message could not be sent. Please try again or contact us via WhatsApp.";
     console.log(error);
-    button.innerText = "Send Request";
+    button.innerText = "Send my question";
     button.disabled = false;
   });
 });
 </script>
 
 <script defer src="avatar.js"></script>
+<script>document.querySelectorAll('.lang-switch a').forEach(a=>a.addEventListener('click',()=>{document.cookie='drealima_lang='+a.lang+'; Path=/; Max-Age=31536000; SameSite=Lax; Secure';}));</script>
 </body>
 </html>
-
