@@ -1170,9 +1170,22 @@ document.addEventListener('click', function(e) {
   }
   if (a.closest('.lang-switch') && ['tr','en','de'].includes(a.lang)) trackDrealima('language_change',{target_language:a.lang});
   if (a.protocol === 'tel:') trackDrealima('phone_click');
+  if (a.protocol === 'mailto:') trackDrealima('email_click');
+  if (a.getAttribute('href') === '#contact') trackDrealima('question_cta_click');
   if (a.hostname === 'wa.me' || a.hostname === 'api.whatsapp.com') trackDrealima('whatsapp_click');
   if (a.pathname === '/portal/dashboard.html' && ['drealimaofficial.com','www.drealimaofficial.com'].includes(a.hostname)) trackDrealima('customer_login_click');
 }, true);
+(function () {
+  const section = document.getElementById('services');
+  if (!section || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting) && consent?.analytics === true && window.gaConfigured) {
+      trackDrealima('service_view');
+      observer.disconnect();
+    }
+  }, {threshold: 0});
+  observer.observe(section);
+})();
 </script>
 </body>
 </html>
