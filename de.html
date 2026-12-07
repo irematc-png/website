@@ -954,6 +954,17 @@ header, .hero, .section, .site-footer { padding-inline: var(--page-gutter); }
   .sector-mosaic .sector-tile:nth-child(1), .sector-mosaic .sector-tile:nth-child(2) { grid-column: span 1; aspect-ratio: 1.32; }
 }
 </style>
+<style id="mobile-dark-navigation">
+@media (max-width: 1050px) {
+  header nav { background: #0D1723; border: 1px solid #344556; box-shadow: 0 16px 36px rgba(0,0,0,.28); }
+  header nav > a, header nav .lang-switch a, header nav .flag-label { color: #F5F7F8; }
+  header nav > a:hover, header nav .lang-switch a:hover { color: #83D5CF; background: rgba(255,255,255,.07); }
+  header nav > a.client-portal-button { color: #83D5CF; border-color: #83D5CF; background: transparent; }
+  header nav > a.client-portal-button:hover { color: #0D1723; background: #83D5CF; }
+  header nav .lang-switch { border-top-color: rgba(255,255,255,.16); }
+  header nav a:focus-visible { outline: 2px solid #83D5CF; outline-offset: 2px; }
+}
+</style>
 </head>
 
 <body>
