@@ -21,7 +21,7 @@ function applyConsent(c){
  if(c.analytics&&!window.gaConfigured){window.gaConfigured=true;gtag('config','G-R5V3RV2D9P');}
  if(c.ads&&!window.adsConfigured){window.adsConfigured=true;gtag('config','AW-18131739913');}
 }
-let consent=null;try{consent=JSON.parse(localStorage.getItem('drealimaConsentV1'));}catch(e){} if(consent)applyConsent(consent);
+let consent=null;try{consent=JSON.parse(localStorage.getItem('drealimaConsentV2'));}catch(e){} if(consent?.version!==2 || !Number.isFinite(consent?.timestamp) || Date.now()-consent.timestamp>180*86400000) consent=null; if(consent)applyConsent(consent);
 </script>
 
 
@@ -965,6 +965,7 @@ header, .hero, .section, .site-footer { padding-inline: var(--page-gutter); }
   header nav a:focus-visible { outline: 2px solid #83D5CF; outline-offset: 2px; }
 }
 </style>
+<style>.legal-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.legal-links a{color:#53616C;text-decoration:underline}.form-note a,#cookiePanel a{color:#83D5CF;text-decoration:underline}.footer-bottom{flex-wrap:wrap}</style>
 </head>
 
 <body>
@@ -1013,7 +1014,7 @@ header, .hero, .section, .site-footer { padding-inline: var(--page-gutter); }
       <input type="email" name="email" placeholder="E-Mail" required>
       <input type="text" name="project_type" placeholder="Betreff (optional)">
       <textarea rows="5" name="message" placeholder="Teilen Sie uns Ihr Anliegen mit..." required></textarea>
-      <button type="submit" class="btn">Frage senden</button><p class="ask-reassurance">Sie können uns unverbindlich kontaktieren.</p><p class="form-note">Für unsere Antwort erhalten wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht über EmailJS. Bitte teilen Sie keine Passwörter oder sensiblen personenbezogenen Daten mit.</p><p id="formStatus" role="status"></p>
+      <button type="submit" class="btn">Frage senden</button><p class="ask-reassurance">Sie können uns unverbindlich kontaktieren.</p><p class="form-note">Wir benötigen Ihre E-Mail-Adresse, um Ihre Frage beantworten zu können. Ihre Daten werden ausschließlich zu diesem Zweck verwendet. Bitte teilen Sie keine Passwörter oder sensiblen personenbezogenen Daten mit. <a href="kvkk-de.html">Datenschutzhinweise</a>.</p><p id="formStatus" role="status"></p>
     </form>
   </div>
 </section>
@@ -1030,14 +1031,15 @@ header, .hero, .section, .site-footer { padding-inline: var(--page-gutter); }
 <div class="footer-grid"><div class="footer-brand"><a href="#home" class="footer-word">DREALIMA</a><p class="footer-slogan">Beyond Imagination Until Reality</p><p>Technologie, Software und digitale Transformation.<br>Von der Türkei in die Welt.</p></div>
 <div><h3>Entdecken</h3><ul><li><a href="#home">Startseite</a></li><li><a href="#services">Lösungen</a></li><li><a href="#about">Über uns</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Drealima fragen</a></li><li><a href="https://drealimaofficial.com/portal/dashboard.html">Kundenportal</a></li></ul></div>
 <div><h3>Kontakt</h3><p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Türkei</p><p><a href="tel:+905413618726"><i class="fa-solid fa-phone" aria-hidden="true"></i> +90 541 361 87 26</a></p><div class="footer-social"><a href="https://www.instagram.com/drealimatechnology/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://wa.me/905413618726" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></div></div></div>
-<div class="footer-bottom"><span>© 2026 DREALIMA. Alle Rechte vorbehalten.</span><button type="button" class="text-button" id="cookieOpen">Cookie-Einstellungen</button></div>
+<div class="footer-bottom"><span>© 2026 DREALIMA. Alle Rechte vorbehalten.</span><nav class="legal-links" aria-label="Datenschutzhinweise"><a href="privacy-de.html">Datenschutzerklärung</a><a href="kvkk-de.html">Datenschutzhinweise (KVKK)</a><a href="cookies-de.html">Cookie-Richtlinie</a><button type="button" class="text-button" id="cookieOpen">Cookie-Einstellungen</button></nav></div>
 </div></footer>
-<aside id="cookiePanel" hidden aria-label="Cookie-Einstellungen"><h3>Cookie-Einstellungen</h3><p>Diese Website verwendet Cookies, um Ihr Nutzererlebnis zu verbessern.</p><div id="cookieOptions" hidden><p>Wir verwenden Analyse- und Werbe-Cookies nur mit Ihrer Einwilligung. Sie können Ihre Einstellungen jederzeit ändern.</p><label><input type="checkbox" id="analyticsChoice"> Analyse</label><label><input type="checkbox" id="adsChoice"> Werbung</label></div><div class="cookie-actions"><button id="acceptCookies">Alle akzeptieren</button><button id="rejectCookies">Alle ablehnen</button><button id="customCookies">Einstellungen</button><button id="saveCookies" hidden>Speichern</button></div></aside>
+<aside id="cookiePanel" hidden aria-label="Cookie-Einstellungen"><h3>Cookie-Einstellungen</h3><p>Diese Website verwendet Cookies, um Ihr Nutzererlebnis zu verbessern.</p><p><a href="cookies-de.html">Cookie-Richtlinie</a></p><div id="cookieOptions" hidden><p>Wir verwenden Analyse- und Werbe-Cookies nur mit Ihrer Einwilligung. Sie können Ihre Einstellungen jederzeit ändern.</p><label><input type="checkbox" id="analyticsChoice"> Analyse</label><label><input type="checkbox" id="adsChoice"> Werbung</label></div><div class="cookie-actions"><button id="acceptCookies">Alle akzeptieren</button><button id="rejectCookies">Alle ablehnen</button><button id="customCookies">Einstellungen</button><button id="saveCookies" hidden>Speichern</button></div></aside>
 <script>
 const panel=document.getElementById('cookiePanel');const options=document.getElementById('cookieOptions');const save=document.getElementById('saveCookies');
 function showCookies(){panel.hidden=false;document.getElementById('analyticsChoice').checked=!!consent?.analytics;document.getElementById('adsChoice').checked=!!consent?.ads;}
-function storeConsent(c){const reload=tagLoaded;consent=c;try{localStorage.setItem('drealimaConsentV1',JSON.stringify(c));}catch(e){}applyConsent(c);panel.hidden=true;if(reload)location.reload();}
-document.getElementById('cookieOpen').onclick=showCookies;document.getElementById('acceptCookies').onclick=()=>storeConsent({analytics:true,ads:true});document.getElementById('rejectCookies').onclick=()=>storeConsent({analytics:false,ads:false});document.getElementById('customCookies').onclick=()=>{options.hidden=false;save.hidden=false;};save.onclick=()=>storeConsent({analytics:document.getElementById('analyticsChoice').checked,ads:document.getElementById('adsChoice').checked});if(!consent)showCookies();
+function clearMeasurementCookies(c){for(const item of document.cookie.split(";")){const n=item.split("=")[0].trim();if((!c.analytics&&/^(_ga($|_)|_gid$|_gat)/.test(n))||(!c.ads&&/^(_gcl_|_gac_)/.test(n))){for(const domain of ["",location.hostname,"drealimaofficial.com"]){document.cookie=n+"=; Max-Age=0; Path=/; SameSite=Lax; Secure"+(domain?"; Domain="+domain:"");}}}}
+function storeConsent(c){const reload=tagLoaded;c={...c,version:2,timestamp:Date.now()};consent=c;clearMeasurementCookies(c);try{localStorage.setItem('drealimaConsentV2',JSON.stringify(c));}catch(e){}applyConsent(c);panel.hidden=true;if(reload)location.reload();}
+document.getElementById('cookieOpen').onclick=showCookies;document.getElementById('acceptCookies').onclick=()=>storeConsent({analytics:true,ads:true});document.getElementById('rejectCookies').onclick=()=>storeConsent({analytics:false,ads:false});document.getElementById('customCookies').onclick=()=>{options.hidden=false;save.hidden=false;};save.onclick=()=>storeConsent({analytics:document.getElementById('analyticsChoice').checked,ads:document.getElementById('adsChoice').checked});if(!consent || new URLSearchParams(location.search).has("cookiePreferences"))showCookies();
 </script>
 
 <script>
