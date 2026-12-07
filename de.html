@@ -880,6 +880,18 @@ header nav .flag-label { display:inline; font-size:12px; line-height:1; color:in
   header nav { transform: translateY(10px); }
 }
 </style>
+<style id="light-header">
+header { background: #F5F7F8; border-bottom: 1px solid #DCE3E7; color: #243746; }
+header .premium-word { color: #087F85; }
+header .premium-word small { color: #53616C; }
+header nav > a, header nav .lang-switch a, header nav .flag-label { color: #243746; }
+header nav > a:hover, header nav .lang-switch a:hover { color: #087F85; }
+header nav > a.client-portal-button { color: #087F85; border-color: #087F85; background: transparent; }
+header nav > a.client-portal-button:hover { background: #E1F0F0; color: #075D62; }
+header .hamburger { color: #243746; }
+header nav .lang-switch a { flex-direction: row; }
+@media (max-width: 1050px) { header nav { background: #F5F7F8; } }
+</style>
 </head>
 
 <body>
@@ -907,7 +919,7 @@ header nav .flag-label { display:inline; font-size:12px; line-height:1; color:in
       <a href="en.html" lang="en" title="English" aria-label="English">
         <span class="flag-label">EN</span><img src="./assets/languages/en.png" alt="" width="24" height="16">
       </a>
-      <a href="index.html" lang="tr" title="Türkçe" aria-label="Türkçe"><span class="flag-label">TR</span></a><img src="./assets/languages/tr.png" alt="" width="24" height="16">
+      <a href="index.html" lang="tr" title="Türkçe" aria-label="Türkçe"><span class="flag-label">TR</span><img src="./assets/languages/tr.png" alt="" width="24" height="16"></a>
     </div>
   </nav>
   
