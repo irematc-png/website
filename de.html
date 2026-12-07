@@ -865,6 +865,16 @@ header nav .flag-label { display:inline; font-size:12px; line-height:1; color:in
  header nav .lang-switch { grid-column:1 / -1; grid-row:2; justify-self:end; }
 }
 </style>
+<style id="desktop-alignment-fix">
+@media (min-width: 1051px) {
+  header nav { align-items: center; }
+  header nav > a { align-self: center; line-height: 1.2; }
+  header nav > a.client-portal-button { align-self: center; top: auto; bottom: auto; transform: none; margin-top: 0; margin-bottom: 0; }
+  .hero-content { align-items: start; }
+  .hero-copy { top: auto; align-self: start; }
+  .hero-visual { align-self: start; }
+}
+</style>
 </head>
 
 <body>
