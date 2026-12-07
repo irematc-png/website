@@ -917,6 +917,30 @@ header, .hero, .section, .site-footer { padding-inline: var(--page-gutter); }
 @media (max-width: 1050px) { .hero-content { max-width: 760px; } .hero { padding-block: 28px; } }
 @media (max-width: 520px) { .hero h1 { font-size: clamp(32px, 8vw, 42px); } .hero-actions .btn { padding: 12px 16px; } .section { padding-block: 24px; } }
 </style>
+<style id="alternating-section-theme">
+.hero { padding-top: 44px; }
+@media (max-width:1050px) { .hero { padding-top: 36px; } }
+@media (max-width:520px) { .hero { padding-top: 32px; } }
+#services, #portfolio, .site-footer { background: #F5F7F8; color: #243746; }
+#services .section-wrapper, #portfolio .section-wrapper { background: transparent; border-color: transparent; box-shadow: none; padding-inline: 0; }
+#services h2, #portfolio h2, #portfolio .development-title { color: #243746; }
+#services .intro, #portfolio .intro { color: #53616C; }
+#services .need, #portfolio .project { background: #FFFFFF; border: 1px solid #DCE3E7; box-shadow: 0 5px 18px #24374609; color: #243746; }
+#services .need h3, #portfolio .project-copy h3 { color: #243746; }
+#services .need p, #services .need small, #portfolio .project-copy p { color: #53616C; }
+#services .need i, #services .need a, #portfolio .project-copy small, #portfolio .concept > i { color: #087078; }
+#portfolio .eyebrow { background: #E1F0F0; color: #087078; border-color: #C5DEDF; }
+#portfolio .btn.secondary, .site-footer .btn.secondary { background: transparent; color: #087078; border-color: #087078; }
+#portfolio .btn.secondary:hover, .site-footer .btn.secondary:hover { background: #E1F0F0; color: #075D62; }
+.site-footer { margin-top: 0; border-top: 1px solid #DCE3E7; }
+.site-footer .footer-invite, .site-footer .footer-bottom { border-color: #DCE3E7; }
+.site-footer .footer-invite h2, .site-footer .footer-grid h3 { color: #243746; }
+.site-footer .footer-word { color: #087078 !important; }
+.site-footer .footer-slogan, .site-footer .footer-grid a:not(.footer-word), .site-footer .footer-bottom button { color: #53616C; }
+.site-footer .footer-grid i, .site-footer .footer-grid a:hover, .site-footer .footer-bottom button:hover { color: #087078; }
+.site-footer .footer-social a { border-color: #C5DEDF; }
+#services :focus-visible, #portfolio :focus-visible, .site-footer :focus-visible { outline-color: #087078; }
+</style>
 </head>
 
 <body>
