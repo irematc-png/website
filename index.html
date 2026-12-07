@@ -839,7 +839,7 @@ header .logo .premium-mark img { width: 44px; height: 44px; max-width: none; max
   header nav > a:nth-child(3) { grid-column: 3; }
   header nav > a:nth-child(4) { grid-column: 4; }
   header nav > a:nth-child(5) { grid-column: 5; }
-  header nav .client-portal-button { grid-column: 1 / 5; grid-row: 2; justify-self: end; align-self: center; order: 0; }
+  header nav .client-portal-button { grid-column: 1 / 5; grid-row: 2; justify-self: start; align-self: center; order: 0; }
   header nav .lang-switch { grid-column: 5; grid-row: 2; justify-self: end; align-self: center; order: 0; }
 }
 </style>
@@ -851,7 +851,8 @@ header nav .lang-switch a:hover {
   border-radius: 0; min-width: 32px; width: 32px; height: 28px;
   padding: 4px; gap: 0;
 }
-header nav .lang-switch a svg { display: block; width: 24px; height: 16px; flex-shrink: 0; }
+header nav .lang-switch a img { display: block; width: 24px; height: 16px; object-fit: contain; flex-shrink: 0; border: 0; border-radius: 0; }
+@media (min-width: 1051px) { header nav { row-gap: 6px; } header nav .lang-switch { gap: 6px; } }
 header nav .lang-switch a:focus-visible { outline: 2px solid #83D5CF; outline-offset: 2px; }
 </style>
 </head>
@@ -879,10 +880,10 @@ header nav .lang-switch a:focus-visible { outline: 2px solid #83D5CF; outline-of
 
     <div class="lang-switch" aria-label="Dil seçimi">
       <a href="en.html" lang="en" title="English" aria-label="English">
-        <svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#17356b"/><path d="M0 0L60 40M60 0L0 40" stroke="white" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="white" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7"/></svg>
+        <img src="./assets/languages/en.png" alt="" width="24" height="16">
       </a>
       <a href="de.html" lang="de" title="Deutsch" aria-label="Deutsch">
-        <svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><path fill="#151515" d="M0 0h60v14H0z"/><path fill="#dd0000" d="M0 14h60v13H0z"/><path fill="#ffce00" d="M0 27h60v13H0z"/></svg>
+        <img src="./assets/languages/de.png" alt="" width="24" height="16">
       </a>
     </div>
   </nav>
