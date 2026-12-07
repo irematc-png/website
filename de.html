@@ -828,6 +828,20 @@ header .logo .premium-mark img { width: 44px; height: 44px; max-width: none; max
   header .premium-word { font-size: 20px; letter-spacing: 2px; }
 }
 @media (max-width: 768px) { #about .local { row-gap: 20px; } }
+
+/* Desktop: only language choices occupy the second row. */
+@media (min-width: 1051px) {
+  header { padding-block: 8px; }
+  header nav { display: grid; grid-template-columns: repeat(6, max-content); grid-template-rows: auto auto; justify-content: end; justify-items: end; align-content: center; column-gap: clamp(7px, 1vw, 18px); row-gap: 3px; }
+  header nav > a { grid-row: 1; grid-column: auto; order: 0; }
+  header nav > a:nth-child(1) { grid-column: 1; }
+  header nav > a:nth-child(2) { grid-column: 2; }
+  header nav > a:nth-child(3) { grid-column: 3; }
+  header nav > a:nth-child(4) { grid-column: 4; }
+  header nav > a:nth-child(5) { grid-column: 5; }
+  header nav .client-portal-button { grid-column: 6; grid-row: 1; order: 0; }
+  header nav .lang-switch { grid-column: 1 / -1; grid-row: 2; justify-self: end; order: 0; }
+}
 </style>
 </head>
 
