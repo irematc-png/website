@@ -1046,8 +1046,26 @@ function toggleCard(card) {
 }
 
 function toggleMenu() {
-  document.querySelector("nav").classList.toggle("active");
+  document.querySelector("header nav").classList.toggle("active");
 }
+
+(function () {
+  const nav = document.querySelector("header nav");
+  const hamburger = document.querySelector("header .hamburger");
+  const mobile = window.matchMedia("(max-width: 1050px)");
+  function closeMenu() { nav.classList.remove("active"); }
+  document.addEventListener("click", function (event) {
+    if (!mobile.matches || !nav.classList.contains("active")) return;
+    if (event.target.closest("header nav a") ||
+        (!nav.contains(event.target) && !hamburger.contains(event.target))) {
+      closeMenu();
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeMenu();
+  });
+  mobile.addEventListener("change", closeMenu);
+})();
 
 function openModal(img) {
   const modal = document.getElementById("modal");
