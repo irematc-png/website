@@ -892,6 +892,31 @@ header .hamburger { color: #243746; }
 header nav .lang-switch a { flex-direction: row; }
 @media (max-width: 1050px) { header nav { background: #F5F7F8; } }
 </style>
+<style id="compact-page-layout">
+:root { --page-gutter: max(clamp(18px, 2.5vw, 42px), calc((100% - 1320px) / 2)); }
+header, .hero, .section, .site-footer { padding-inline: var(--page-gutter); }
+.section-wrapper, .footer-inner { max-width: 1320px; }
+.hero { padding-block: 30px 36px; }
+.hero-content { max-width: 1320px; padding: 0; align-items: start; gap: clamp(24px, 3vw, 44px); }
+.hero-copy { top: auto; }
+.hero h1 { font-size: clamp(38px, 4.3vw, 66px); margin-bottom: 20px; }
+.hero p { font-size: 16px; line-height: 1.65; margin-bottom: 22px; }
+.hero .eyebrow { font-size: 11px; padding: 8px 12px; margin-bottom: 18px; letter-spacing: .65px; }
+.hero-actions { gap: 10px; }
+.hero-actions .btn { padding: 12px 20px; font-size: 14px; }
+.hero .trust { margin-top: 22px; gap: 8px; }
+.sector-mosaic { gap: 8px; }
+.hero .sector-motto { font-size: 13px; margin: 12px 0 0; }
+.section { padding-block: 38px; }
+@media (min-width: 1051px) {
+  .hero-content { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .sector-tile, .sector-tile:nth-child(2) { aspect-ratio: 1.65; }
+  .sector-tile:nth-child(1) { aspect-ratio: 3.3; }
+  #cookiePanel { width: min(450px, calc(100% - 24px)); padding: 10px 14px; }
+}
+@media (max-width: 1050px) { .hero-content { max-width: 760px; } .hero { padding-block: 28px; } }
+@media (max-width: 520px) { .hero h1 { font-size: clamp(32px, 8vw, 42px); } .hero-actions .btn { padding: 12px 16px; } .section { padding-block: 24px; } }
+</style>
 </head>
 
 <body>
