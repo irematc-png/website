@@ -843,6 +843,17 @@ header .logo .premium-mark img { width: 44px; height: 44px; max-width: none; max
   header nav .lang-switch { grid-column: 1 / -1; grid-row: 2; justify-self: end; order: 0; }
 }
 </style>
+
+<style id="drealima-flags-only">
+header nav .lang-switch a,
+header nav .lang-switch a:hover {
+  border: 0; background: transparent; box-shadow: none;
+  border-radius: 0; min-width: 32px; width: 32px; height: 28px;
+  padding: 4px; gap: 0;
+}
+header nav .lang-switch a svg { display: block; width: 24px; height: 16px; flex-shrink: 0; }
+header nav .lang-switch a:focus-visible { outline: 2px solid #83D5CF; outline-offset: 2px; }
+</style>
 </head>
 
 <body>
@@ -868,9 +879,9 @@ header .logo .premium-mark img { width: 44px; height: 44px; max-width: none; max
 
     <div class="lang-switch" aria-label="Sprachauswahl">
       <a href="en.html" lang="en" title="English" aria-label="English">
-        <svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#17356b"/><path d="M0 0L60 40M60 0L0 40" stroke="white" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="white" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7"/></svg> <span class="lang-code">EN</span>
+        <svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#17356b"/><path d="M0 0L60 40M60 0L0 40" stroke="white" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="white" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7"/></svg>
       </a>
-      <a href="index.html" lang="tr" title="Türkçe" aria-label="Türkçe"><svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#e30a17"/><circle cx="24" cy="20" r="11" fill="white"/><circle cx="28" cy="18" r="9" fill="#e30a17"/><path fill="white" d="M36 15l2 5 5 0-4 3 2 5-5-3-4 3 1-5-4-3 5 0z"/></svg> <span class="lang-code">TR</span></a>
+      <a href="index.html" lang="tr" title="Türkçe" aria-label="Türkçe"><svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#e30a17"/><circle cx="24" cy="20" r="11" fill="white"/><circle cx="28" cy="18" r="9" fill="#e30a17"/><path fill="white" d="M36 15l2 5 5 0-4 3 2 5-5-3-4 3 1-5-4-3 5 0z"/></svg></a>
     </div>
   </nav>
   
