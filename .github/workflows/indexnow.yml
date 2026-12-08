@@ -1,0 +1,95 @@
+
+name: IndexNow Notification
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
+
+jobs:
+  notify-indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Notify IndexNow
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          BASE_URL="https://www.drealimaofficial.com"
+          HOST="www.drealimaofficial.com"
+
+          KEY_FILE=$(git ls-files | grep -E '^[a-zA-Z0-9-]{8,128}\.txt$' | head -1 || true)
+
+          if [ -z "$KEY_FILE" ]; then
+            echo "IndexNow key file not found."
+            exit 1
+          fi
+
+          KEY="${KEY_FILE%.txt}"
+
+          LIVE_KEY=$(curl -fsS "$BASE_URL/$KEY_FILE" | tr -d '\r\n')
+
+          if [ "$LIVE_KEY" != "$KEY" ]; then
+            echo "IndexNow key verification failed."
+            exit 1
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg host "$HOST" \
+            --arg key "$KEY" \
+            --arg keyLocation "$BASE_URL/$KEY_FILE" \
+            --arg base "$BASE_URL" \
+            '{
+              host: $host,
+              key: $key,
+              keyLocation: $keyLocation,
+              urlList: [
+                ($base + "/"),
+                ($base + "/en.html"),
+                ($base + "/de.html")
+              ]
+            }')
+
+          HTTP_CODE=$(curl -sS \
+            --max-time 30 \
+            -o indexnow-response.txt \
+            -w "%{http_code}" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "$PAYLOAD")
+
+          echo "IndexNow HTTP status: $HTTP_CODE"
+          cat indexnow-response.txt
+
+          case "$HTTP_CODE" in
+            200)
+              echo "IndexNow notification successful."
+              ;;
+            202)
+              echo "Accepted. Key validation pending."
+              ;;
+            *)
+              echo "IndexNow notification failed."
+              exit 1
+              ;;
+          esac
